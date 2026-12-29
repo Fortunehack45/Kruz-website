@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", sans-serif;
+  --font-condensed: "Anton", "Archivo", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-kruz-brand: #FF5A36;
+  --color-kruz-flame: #FF4F04;
+  --color-kruz-black: #0C0C0E;
+  --color-kruz-surface: #151518;
+  --color-kruz-emerald: #22C55E;
+  --color-kruz-amber: #FF9F0A;
+  --color-kruz-indigo: #818CF8;
+  --color-kruz-crimson: #FF453A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0C0C0E;
+  }
+}
+
+/* Wide slanted italic display style preserving exact design hierarchy */
+.font-yubo-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+
+/* Tall extra-condensed uppercase style */
+.font-yubo-condensed {
+  font-family: var(--font-condensed);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+
+/* Title-case tall extra-condensed heading style for Legal, Safety, Community & About pages */
+.font-yubo-title {
+  font-family: var(--font-condensed);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+
+/* Smooth reveal animation used across homepage and blog sections */
+.yubo-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.yubo-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Kruz high-contrast solid pill button on brand orange & light surfaces */
+.yubo-btn-violet {
+  background-color: #0C0C0E;
+  color: #FFFFFF;
+  border: 1px solid #0C0C0E;
+  border-radius: 9999px;
+  transition: all 0.45s ease-out;
+}
+
+.yubo-btn-violet:hover {
+  background-color: #FFFFFF;
+  border-color: #0C0C0E;
+  color: #0C0C0E;
+  transform: translateY(-1px);
+}
+
+/* Kruz brand flame-orange pill button on dark native-black sections */
+.yubo-btn-yellow {
+  background-color: #FF5A36;
+  color: #0C0C0E;
+  border: 1px solid #FF5A36;
+  border-radius: 9999px;
+  transition: all 0.45s ease-out;
+}
+
+.yubo-btn-yellow:hover {
+  background-color: #F4F4F6;
+  border-color: #F4F4F6;
+  color: #0C0C0E;
+  transform: translateY(-1px);
+}
+
+@keyframes yubo-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes yubo-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes yubo-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-yubo-float-slow {
+  animation: yubo-float-slow 6s ease-in-out infinite;
+}
+
+.animate-yubo-fade-slide {
+  animation: yubo-fade-slide 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-yubo-progress {
+  transform-origin: left;
+  animation: yubo-progress-fill 4.5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yubo-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-yubo-float-slow,
+  .animate-yubo-fade-slide,
+  .animate-yubo-progress {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

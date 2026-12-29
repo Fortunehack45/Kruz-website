@@ -1,0 +1,6 @@
+{
+  "name": "Yubo — Where we come alive.",
+  "description": "Yubo is your social video live-streaming app. Join the fun, chat, play games, and live stream with friends all over the world.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
